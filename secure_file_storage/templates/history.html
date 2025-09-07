@@ -1,0 +1,17 @@
+
+{% extends "layout.html" %}
+{% block content %}
+<h2>My Activity History</h2>
+<table>
+  <thead><tr><th>When</th><th>Action</th><th>File</th></tr></thead>
+  <tbody>
+    {% for r in logs %}
+    <tr>
+      <td>{{ r['timestamp'] }}</td>
+      <td>{{ r['action'] }}</td>
+      <td>{{ r['filename'] or '-' }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
